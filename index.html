@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <title>AI Tourism Guide | Explore Pune</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #176b87;
+      --teal: #2a9d8f;
+      --gold: #f4a261;
+      --paper: #f5f7fa;
+      --ink: #243b53;
+      --muted: #627d98;
+      --line: #d9e2ec;
+      --white: #ffffff;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      min-height: 100vh;
+    }
+    .hero {
+      color: white;
+      padding: 58px 20px 76px;
+      background:
+        linear-gradient(115deg, rgba(16,42,67,.96), rgba(23,107,135,.88)),
+        radial-gradient(circle at 80% 20%, rgba(244,162,97,.45), transparent 35%);
+    }
+    .hero-inner, main, footer { width: min(1060px, calc(100% - 36px)); margin: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #ffe0c2; font-size: .78rem; font-weight: 800;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 12px; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.04; }
+    .hero p { max-width: 650px; color: #e6f1f5; font-size: 1.08rem; line-height: 1.7; margin: 0; }
+    .hero-tag { display: inline-block; margin-top: 22px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; font-size: .86rem; }
+    main { margin-top: -34px; padding-bottom: 48px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 22px; align-items: start; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(16,42,67,.08); padding: 25px;
+    }
+    .card h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.25rem; }
+    .sub { color: var(--muted); line-height: 1.55; margin: 0 0 20px; font-size: .94rem; }
+    label { display: block; font-weight: 700; margin: 17px 0 8px; font-size: .92rem; }
+    textarea, input {
+      width: 100%; border: 1px solid #bcccdc; border-radius: 12px; padding: 13px 14px;
+      font: inherit; color: var(--ink); background: #fff; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    textarea { min-height: 132px; resize: vertical; line-height: 1.5; }
+    textarea:focus, input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,107,135,.13); }
+    .hint { color: var(--muted); font-size: .8rem; margin-top: 7px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button {
+      border: 0; border-radius: 12px; padding: 12px 18px; font: inherit;
+      font-weight: 750; cursor: pointer; transition: transform .15s, opacity .15s, background .15s;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { cursor: wait; opacity: .65; transform: none; }
+    .primary { color: white; background: var(--teal); }
+    .primary:hover { background: #21867b; }
+    .secondary { color: var(--navy); background: #eaf2f7; }
+    .status { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 11px; font-size: .9rem; line-height: 1.5; }
+    .status.show { display: block; }
+    .status.info { background: #eaf4fb; color: #17577a; }
+    .status.error { background: #fff0ee; color: var(--danger); }
+    .status.success { background: #eaf7f1; color: #176b45; }
+    .result { margin-top: 22px; display: none; }
+    .result.show { display: block; animation: rise .35s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .result-head h3 { margin: 0; color: var(--navy); }
+    .reply {
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75;
+      background: #f7fafc; border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; font-size: .96rem;
+    }
+    audio { width: 100%; margin-top: 15px; }
+    .side-card { margin-bottom: 18px; }
+    .side-card:last-child { margin-bottom: 0; }
+    .feature { display: flex; gap: 12px; align-items: flex-start; margin-top: 17px; }
+    .feature-icon { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #e8f4f4; font-size: 1.1rem; }
+    .feature strong { display: block; color: var(--navy); margin-bottom: 3px; }
+    .feature span { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { background: #f0f5f8; color: #31556b; border: 1px solid #dce7ed; border-radius: 999px; padding: 7px 11px; font-size: .82rem; cursor: pointer; }
+    .chip:hover { background: #e2f1f0; border-color: #9bcfc8; }
+    footer { color: var(--muted); text-align: center; padding: 0 0 28px; font-size: .82rem; }
+    .small-note { color: var(--muted); font-size: .8rem; line-height: 1.5; margin-top: 14px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 65px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">✦ Your personal travel companion</div>
+      <h1>Explore Pune<br />with AI.</h1>
+      <p>Discover places, plan your visit, and get helpful local travel tips from your AI tourism guide.</p>
+      <span class="hero-tag">Powered by Google Gemini · Amazon Polly · AWS</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="card">
+        <h2>Ask your tourism guide</h2>
+        <p class="sub">Tell us what you enjoy, how much time you have, or what kind of places you want to explore.</p>
+
+        <form id="guideForm">
+          <label for="userId">Your traveller ID</label>
+          <input id="userId" name="userId" maxlength="80" value="default_tourist" placeholder="Enter a traveller ID" />
+
+          <label for="message">What would you like to explore?</label>
+          <textarea id="message" name="message" required maxlength="1500" placeholder="Example: Suggest historical places to visit in Pune for one day, including entry fees and travel tips."></textarea>
+          <div class="hint">Avoid entering passwords or sensitive personal information.</div>
+
+          <div class="chips" aria-label="Example questions">
+            <button class="chip" type="button" data-prompt="Suggest the best historical places to visit in Pune with entry fees and travel tips.">Historical places</button>
+            <button class="chip" type="button" data-prompt="Plan a one-day family trip in Pune with budget-friendly attractions.">Family trip</button>
+            <button class="chip" type="button" data-prompt="Suggest nature and trekking places near Pune, with distance and safety tips.">Nature & trekking</button>
+            <button class="chip" type="button" data-prompt="Suggest famous food streets and cultural places in Pune.">Food & culture</button>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="submitBtn" type="submit">Get recommendations <span aria-hidden="true">→</span></button>
+            <button class="secondary" id="clearBtn" type="button">Clear</button>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <section id="result" class="result" aria-live="polite">
+          <div class="result-head">
+            <h3>Your travel recommendations</h3>
+            <button class="secondary" id="copyBtn" type="button">Copy</button>
+          </div>
+          <div id="reply" class="reply"></div>
+          <div id="audioWrap" hidden>
+            <p class="hint">Listen to your guide's audio response:</p>
+            <audio id="audioPlayer" controls preload="none"></audio>
+          </div>
+        </section>
+      </section>
+
+      <aside>
+        <section class="card side-card">
+          <h2>What you can discover</h2>
+          <div class="feature">
+            <div class="feature-icon">📍</div>
+            <div><strong>Places to visit</strong><span>Get suggestions for attractions and local experiences.</span></div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">💰</div>
+            <div><strong>Travel information</strong><span>Ask about distances, entry fees and practical tips.</span></div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🔊</div>
+            <div><strong>Audio guide</strong><span>Listen to the generated response when audio is returned.</span></div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">☁️</div>
+            <div><strong>Cloud powered</strong><span>Recommendations and audio are generated through your connected AWS backend.</span></div>
+          </div>
+        </section>
+        <section class="card side-card">
+          <h2>How it works</h2>
+          <p class="sub" style="margin-bottom:0">Your browser sends your question to API Gateway. AWS Lambda calls Gemini for recommendations, Amazon Polly generates speech, Amazon S3 stores the audio, and DynamoDB records the request.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>AI Tourism Guide · Student cloud deployment project</footer>
+
+  <script>
+    /*
+      IMPORTANT:
+      1. Deploy your Lambda function behind API Gateway.
+      2. Paste the API Gateway invoke URL below.
+      3. Enable CORS on API Gateway for this website's origin.
+      4. Your Lambda response must also include the appropriate CORS headers.
+    */
+    const API_URL = "PASTE_YOUR_API_GATEWAY_INVOKE_URL_HERE";
+
+    const form = document.getElementById("guideForm");
+    const messageInput = document.getElementById("message");
+    const userIdInput = document.getElementById("userId");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("status");
+    const resultBox = document.getElementById("result");
+    const replyBox = document.getElementById("reply");
+    const audioWrap = document.getElementById("audioWrap");
+    const audioPlayer = document.getElementById("audioPlayer");
+    let latestReply = "";
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = "status show " + type;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const message = messageInput.value.trim();
+      const userId = userIdInput.value.trim() || "default_tourist";
+
+      if (!message) {
+        showStatus("Please enter a question before submitting.", "error");
+        messageInput.focus();
+        return;
+      }
+
+      if (API_URL === "PASTE_YOUR_API_GATEWAY_INVOKE_URL_HERE") {
+        showStatus("Setup required: add your API Gateway Invoke URL to the API_URL variable in this HTML file.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Getting recommendations…";
+      resultBox.classList.remove("show");
+      audioWrap.hidden = true;
+      audioPlayer.pause();
+      showStatus("Connecting to your AI tourism guide. Please wait…", "info");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, userId })
+        });
+
+        const rawText = await response.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error("The API returned an unexpected response. Check your API Gateway and Lambda integration.");
+        }
+
+        // Some API Gateway/Lambda proxy configurations return JSON inside a body string.
+        if (typeof data.body === "string") {
+          try { data = JSON.parse(data.body); } catch { /* keep original response */ }
+        } else if (data.body && typeof data.body === "object") {
+          data = data.body;
+        }
+
+        if (!response.ok || data.status === "error") {
+          throw new Error(data.message || `Request failed with HTTP ${response.status}.`);
+        }
+
+        if (!data.reply) {
+          throw new Error("The API response did not contain a 'reply' field. Check the Lambda response format.");
+        }
+
+        latestReply = data.reply;
+        replyBox.textContent = data.reply;
+        resultBox.classList.add("show");
+
+        if (data.audioUrl) {
+          audioPlayer.src = data.audioUrl;
+          audioWrap.hidden = false;
+        }
+
+        showStatus("Recommendations received successfully.", "success");
+        resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (error) {
+        console.error("Tourism guide request failed:", error);
+        showStatus(
+          error.message.includes("Failed to fetch")
+            ? "Could not reach the API. Check the API URL, API Gateway CORS settings, deployment, and browser console."
+            : error.message,
+          "error"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Get recommendations <span aria-hidden="true">→</span>';
+      }
+    });
+
+    document.querySelectorAll("[data-prompt]").forEach((button) => {
+      button.addEventListener("click", () => {
+        messageInput.value = button.dataset.prompt;
+        messageInput.focus();
+      });
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      messageInput.value = "";
+      resultBox.classList.remove("show");
+      statusBox.className = "status";
+      audioPlayer.pause();
+      audioPlayer.removeAttribute("src");
+      audioWrap.hidden = true;
+      messageInput.focus();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!latestReply) return;
+      try {
+        await navigator.clipboard.writeText(latestReply);
+        showStatus("Recommendation copied to clipboard.", "success");
+      } catch {
+        showStatus("Clipboard access is unavailable in this browser.", "error");
+      }
+    });
+  </script>
+</body>
+</html>
